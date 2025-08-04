@@ -110,12 +110,11 @@ public class RadioAudioPlayer : MonoBehaviour
     /// <summary>
     /// Reads the audio file.
     /// </summary>
-    public IEnumerator<float> ReadAudioFile()
+    /// <param name="samplePos">The position from which to begin reading the file.</param>
+    public IEnumerator<float> ReadAudioFile(long samplePos = 0)
     {
         bool shouldRun = true;
-
-        System.Random rand = new System.Random();
-        vorbisReader.SamplePosition = rand.NextLong(vorbisReader.TotalSamples);
+        vorbisReader.SamplePosition = samplePos;
 
         while (shouldRun && !Round.IsLobby)
         {
